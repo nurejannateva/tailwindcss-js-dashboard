@@ -1,0 +1,343 @@
+
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADN Tattoos - Dashboard Responsive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap'); */
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #1a1a1a, #000000);
+            color: white;
+           
+        }
+
+        /* Raised Effect for Header - "Letterpress" style */
+        .raised-text {
+            color: #111;
+            text-shadow: 
+                -1px -1px 1px rgba(255,255,255,0.15), 
+                1px 1px 2px rgba(0,0,0,0.8);
+            font-weight: 800;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+        }
+
+        
+
+
+
+       .sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.sidebar-item span:hover {
+  color: white;
+}
+
+.sidebar-item span:hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #6b1021 0%, rgba(107,16,33,0) 100%);
+  border-left: 4px solid #b31b37;
+  z-index: -1;
+}
+
+
+.sidebar-item {
+  position: relative;
+}
+
+
+
+
+        /* Hide scrollbar but allow scrolling */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <div class="lg:hidden flex items-center justify-between p-4 bg-black/50 sticky top-0 z-50 backdrop-blur-md">
+       
+        <button id="menuBtn" class="text-2xl text-white">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div class="flex flex-col lg:flex-row min-h-screen">
+        
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-black lg:bg-transparent lg:static transition-transform -translate-x-full lg:translate-x-0 p-6 flex flex-col gap-6 border-r border-white/5">
+          
+            <nav class="space-y-1 flex-1 overflow-y-auto no-scrollbar">
+                <div class="sidebar-item px-4 py-3 flex items-center gap-3 cursor-pointer">
+  <i class="fas fa-th-large w-5"></i>
+  <span class="text-sm">Tableau de bord</span>
+</div>
+
+
+
+              
+
+
+            <div class="sidebar-item px-4 py-3 flex items-center gap-3 text-gray-400 transition cursor-pointer group">
+  <i class="fas fa-briefcase w-5"></i>
+  <span class="text-sm">Projets</span>
+</div>
+
+<div class="sidebar-item px-4 py-3 flex items-center gap-3 text-gray-400 transition cursor-pointer group">
+  <i class="fas fa-calendar-alt w-5"></i>
+  <span class="text-sm">Planning</span>
+</div>
+
+<div class="sidebar-item px-4 py-3 flex items-center gap-3 text-gray-400 transition cursor-pointer group">
+  <i class="fas fa-comment-dots w-5"></i>
+  <span class="text-sm">Messages</span>
+</div>
+
+<div class="sidebar-item px-4 py-3 flex items-center gap-3 text-gray-400 transition cursor-pointer group">
+  <i class="fas fa-users w-5"></i>
+  <span class="text-sm">Clients</span>
+</div>
+
+<div class="sidebar-item px-4 py-3 flex items-center gap-3 text-gray-400 transition cursor-pointer group">
+  <i class="fas fa-file-invoice-dollar w-5"></i>
+  <span class="text-sm">Finances</span>
+</div>
+
+<div class="sidebar-item px-4 py-3 flex items-center gap-3 text-gray-400 transition cursor-pointer group">
+  <i class="fas fa-box-open w-5"></i>
+  <span class="text-sm">Stock</span>
+</div>
+
+
+<div class="pt-[400px]   text-xl">
+                <i class=" pl-[110px] fas fa-power-off cursor-pointer hover:text-red-500 transition" title="Logout"></i>
+                <i class="  pl-[20px] fas fa-cog cursor-pointer hover:text-blue-400 transition" title="Settings"></i>
+            </div> 
+
+
+        </aside>
+
+        <main class="flex-1 p-4 lg:p-10 lg:max-w-[1200px]">
+            <header class="mb-8">
+                <h1 class=" text-[#363838] text-3xl md:text-5xl lg:text-6xl ">Bienvenue Adrien</h1>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+                
+                <section class="glass-card p-6 lg:col-span-5 flex flex-col justify-between min-h-[300px]">
+                    <h3 class="text-center text-lg font-semibold mb-6">Projets</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-sm border-b border-white/5 pb-2">
+                            <span class="text-gray-400">Projets en cours</span>
+                            <span class="font-semibold text-xl">62</span>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between items-center p-3 hover:bg-white/5 rounded-xl cursor-pointer transition group">
+                                <span class="text-sm"><span class="text-gray-500 mr-4 ">20</span> En validation</span>
+                                <i class="fa-regular fa-circle-check text-green-500"></i> 
+                            </div>
+                            <div class="flex justify-between items-center p-3 hover:bg-white/5 rounded-xl cursor-pointer transition group">
+                                <span class="text-sm"><span class="text-gray-500 mr-4 ">4</span> Sans accompte</span>
+                                <i class="fas fa-exclamation-circle text-yellow-500"></i>
+                            </div>
+                            <div class="flex justify-between items-center p-3 hover:bg-white/5 rounded-xl cursor-pointer transition group">
+                                <span class="text-sm"><span class="text-gray-500 mr-4 ">1</span> Bloqué</span>
+                                <i class="fas fa-minus-circle text-red-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-4 mt-6">
+                        <button class="bg-[#6b1021] hover:bg-[#8b152b] px-6 py-2 rounded-[7px] transition text-xs font-semibold shadow-lg  border border-white">
+  Ouvrir Projets
+</button>
+                        <button class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 transition shadow-lg">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="glass-card p-6 lg:col-span-7">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-lg font-semibold">Planning</h3>
+                        <span class="text-[10px] text-gray-500 ">01-03-2026</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center gap-8">
+                        <div class="relative w-32 h-32 flex-shrink-0">
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle cx="64" cy="64" r="54" stroke="currentColor" stroke-width="6" fill="transparent" class="text-gray-800" />
+                                <circle id="planning-circle" cx="64" cy="64" r="54" stroke="currentColor" stroke-width="8" fill="transparent" stroke-dasharray="339.29" stroke-dashoffset="101.78" class="transition-all duration-1000" />
+                            </svg>
+
+
+                            
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="text-2xl font-semibold">70%</span>
+                                <span class="text-[10px] text-gray-400 uppercase">Rempli</span>
+                            </div>
+
+
+
+
+
+
+
+
+                            
+                        </div>
+                        <div class="flex-1 space-y-4 w-full">
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest">Demain, 2 mars</p>
+                            <div class="space-y-3">
+                                <div class="border-l-2 border-green-500 pl-4 py-1 bg-white/5 rounded-r-lg">
+                                    <p class="text-sm font-medium">Mme Richard - Dos 3h</p>
+                                    <p class="text-xs text-gray-500">09h00 - 12h00</p>
+                                </div>
+                                <div class="border-l-2 border-green-500 pl-4 py-1 bg-white/5 rounded-r-lg">
+                                    <p class="text-sm font-medium">M Bernard - Bras 2h</p>
+                                    <p class="text-xs text-gray-500">13h00 - 15h00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-3 mt-6">
+
+                        <!-- <button class="bg-[#6b1021] px-4 py-2 rounded-lg text-[10px] border border-white font-semibold tracking-tighter">Voir l'agenda</button> -->
+
+                        <div class="flex items-center justify-center gap-4 mt-6">
+                        <button class="bg-[#6b1021] hover:bg-[#8b152b] px-6 py-2 rounded-[7px] transition text-xs font-semibold shadow-lg  border border-white">
+  Voir l'agenda
+</button>
+
+                        <!-- <button class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center text-xs"><i class="fas fa-plus"></i></button> -->
+
+                         <button class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 transition shadow-lg">
+                            <i class="fas fa-plus"></i>
+                        </button>
+
+                    </div>
+                </section>
+
+                <section class="glass-card p-6 lg:col-span-4">
+                    <h3 class="text-center text-lg font-semibold mb-6">Chiffre d’affaires</h3>
+                    <div class="w-full bg-gray-900 h-2 rounded-full mb-4 overflow-hidden border border-white/5">
+                        <div id="ca-bar" class="h-full transition-all duration-1000" style="width: 50%;"></div>
+                    </div>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <p class="text-[10px] text-gray-500 uppercase">C.A réalisé</p>
+                            <p class="text-xl font-semibold">2 000€</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[10px] text-gray-500 uppercase">Objectif</p>
+                            <p class="text-xl font-semibold text-gray-400">4 000€</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="glass-card p-6 lg:col-span-4">
+                    <h3 class="text-center text-lg font-semibold mb-6">Alertes</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 text-xs">
+                            <div class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-red-500">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <p>Film protection - <span class=" font-semibold">Stock faible</span></p>
+                        </div>
+                        <div class="flex items-center gap-4 text-xs">
+                            <div class="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-500">
+                                <i class="fas fa-biohazard"></i>
+                            </div>
+                            <p>Boîte DASRI - <span class="text-yellow-500 font-semibold">85% remplie</span></p>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-white/5 rounded-xl mt-4">
+                            <div class="text-[10px]">
+                                <p class="text-gray-500 uppercase">Prochaine URSSAF</p>
+                                <p class="font-semibold text-red-500">Dans 20 jours</p>
+                            </div>
+                            <img src="https://upload.wikimedia.org/wikipedia/fr/b/b3/Logo_Urssaf_2013.svg" class="h-6 invert opacity-80" alt="Urssaf">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="glass-card p-4 lg:col-span-4 flex flex-col bg-black/40">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <i class="far fa-envelope text-red-500"></i>
+                            <span class="text-xs font-semibold uppercase tracking-widest">3 Nouveaux</span>
+                        </div>
+                        <div class="flex gap-4 text-lg">
+                            <i class="fab fa-facebook text-blue-500 cursor-pointer"></i>
+                            <i class="fab fa-whatsapp text-green-500 cursor-pointer"></i>
+                        </div>
+                    </div>
+                    <div class="space-y-2 flex-1 mb-4">
+                        <div class="p-3 bg-white/5 rounded-lg border-l-2 border-blue-500 hover:bg-white/10 transition cursor-pointer">
+                            <p class="text-[10px] font-semibold">Caisse d'Epargne</p>
+                            <p class="text-[10px] text-gray-500 truncate">Votre relevé est disponible pour le mois de...</p>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-lg border-l-2 border-blue-500 hover:bg-white/10 transition cursor-pointer opacity-60">
+                            <p class="text-[10px] font-semibold">Caisse d'Epargne</p>
+                            <p class="text-[10px] text-gray-500 truncate">Confirmation de virement entrant...</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#6b1021] w-full py-2 rounded-lg text-[10px] uppercase font-semibold tracking-widest hover:bg-[#8b152b] transition">
+                        Ouvrir Messages
+                    </button>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 1. Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // 2. Logic for Dynamic Colors (Requirement: <=30% Red, 31-60% Orange, >60% Green)
+        function applyStatusStyle(percentage, elementId, isCircle = false) {
+            const el = document.getElementById(elementId);
+            let colorHex = "";
+            
+            if (percentage <= 30) colorHex = "#ef4444"; // Tailwind red-500
+            else if (percentage <= 60) colorHex = "#f97316"; // Tailwind orange-500
+            else colorHex = "#22c55e"; // Tailwind green-500
+
+            if (isCircle) {
+                el.setAttribute('stroke', colorHex);
+            } else {
+                el.style.backgroundColor = colorHex;
+            }
+        }
+
+        // Apply Logic
+        applyStatusStyle(70, 'planning-circle', true); // 70% = Green
+        applyStatusStyle(50, 'ca-bar', false);         // 50% = Orange
+    </script>
+</body>
+</html>
+
+
+
+ 
